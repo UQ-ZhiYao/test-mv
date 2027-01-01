@@ -350,7 +350,7 @@ function computeXIRR(cashflows){
   if(yrs[yrs.length-1]<30/365) return null;
   function npv(r){var s=0;for(var i=0;i<pts.length;i++){s+=pts[i].amt/Math.pow(1+r,yrs[i]);}return s;}
 
-  var lo=-0.999,hi=100,flo=npv(lo),fhi=npv(hi);
+  var lo=-0.9999,hi=0.50,flo=npv(lo),fhi=npv(hi);
   if(!isFinite(flo)||!isFinite(fhi)||flo*fhi>0) return null;
   for(var i=0;i<200;i++){
     var mid=(lo+hi)/2,fm=npv(mid);
